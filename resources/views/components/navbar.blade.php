@@ -61,7 +61,7 @@
     {{-- Offcanvas (shown only while the links are collapsed) --}}
     <div id="offcanvas" hidden>
         <div class="fixed inset-0 z-40 bg-black/60" data-offcanvas-close></div>
-        <aside class="fixed inset-y-0 right-0 z-50 flex w-72 max-w-[85%] flex-col gap-1 bg-slate-900 p-4 shadow-xl" role="dialog" aria-modal="true" aria-label="Menu">
+        <aside class="fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85%] flex-col gap-1 bg-slate-900 p-4 shadow-xl" role="dialog" aria-modal="true" aria-label="Menu">
             <div class="mb-4 flex items-center justify-between">
                 <span class="font-semibold text-white">Menu</span>
                 <button type="button" class="rounded-md p-2 text-slate-300 hover:bg-slate-800" data-offcanvas-close aria-label="Close menu">
