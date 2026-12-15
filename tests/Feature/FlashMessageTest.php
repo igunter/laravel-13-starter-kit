@@ -20,6 +20,11 @@ class FlashMessageTest extends TestCase
         $this->get(route('home'))->assertOk()->assertDontSee('data-flash-dismiss', false);
     }
 
+    public function test_layout_renders_footer_after_main_content(): void
+    {
+        $this->get(route('home'))->assertOk()->assertSeeInOrder(['</main>', '<footer', 'All rights reserved'], false);
+    }
+
     public function test_navbar_renders_offcanvas_menu(): void
     {
         $this->get(route('home'))->assertOk()->assertSee('id="offcanvas"', false);

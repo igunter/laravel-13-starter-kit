@@ -6,13 +6,15 @@
     <title>{{ isset($title) ? $title.' · ' : '' }}{{ config('app.name') }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-slate-50 font-sans text-slate-900 antialiased">
+<body class="flex min-h-screen flex-col bg-slate-50 font-sans text-slate-900 antialiased">
     <x-navbar />
 
-    <main class="mx-auto w-full max-w-5xl px-4 py-8">
+    <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
         <x-flash />
 
         {{ $slot }}
     </main>
+
+    <x-footer />
 </body>
 </html>
