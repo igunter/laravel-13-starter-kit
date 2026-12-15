@@ -1,34 +1,60 @@
 @php
-    $links = [['label' => 'Home', 'href' => route('home'), 'active' => request()->routeIs('home')]];
+    // zone: "start" and "end" links are pinned and always show in the bar; "collapsible" links
+    // move into the offcanvas panel when the bar runs out of room. The panel lists every link.
+    $links = [
+        ['label' => 'Home', 'href' => route('home'), 'active' => request()->routeIs('home'), 'zone' => 'start'],
+        ['label' => 'Link 1', 'href' => 'link1', 'active' => false, 'zone' => 'collapsible'],
+        ['label' => 'Link 2', 'href' => 'link2', 'active' => false, 'zone' => 'collapsible'],
+        ['label' => 'Link 3', 'href' => 'link3', 'active' => false, 'zone' => 'collapsible'],
+        ['label' => 'Link 4', 'href' => 'link4', 'active' => false, 'zone' => 'collapsible'],
+        ['label' => 'Link 5', 'href' => 'link5', 'active' => false, 'zone' => 'collapsible'],
+    ];
 
     if (auth()->check()) {
-        $links[] = ['label' => auth()->user()->name, 'href' => route('dashboard'), 'active' => request()->routeIs('dashboard'), 'account' => true];
+        $links[] = ['label' => auth()->user()->name, 'href' => route('dashboard'), 'active' => request()->routeIs('dashboard'), 'zone' => 'end', 'account' => true];
     } else {
-        $links[] = ['label' => 'Log in', 'href' => route('login'), 'active' => request()->routeIs('login')];
-        $links[] = ['label' => 'Register', 'href' => route('register'), 'active' => request()->routeIs('register')];
+        $links[] = ['label' => 'Log in', 'href' => route('login'), 'active' => request()->routeIs('login'), 'zone' => 'end'];
+        $links[] = ['label' => 'Register', 'href' => route('register'), 'active' => request()->routeIs('register'), 'zone' => 'end'];
     }
+
+    $linkClasses = fn (array $link, string $size) => [
+        "rounded-md px-2 py-2 font-medium hover:bg-slate-800 {$size}",
+        'bg-slate-800 text-white' => $link['active'],
+        'text-slate-300' => ! $link['active'],
+        'border border-slate-600' => $link['account'] ?? false,
+    ];
 @endphp
 
 <header class="relative z-30 shrink-0 bg-slate-900 text-slate-100">
-    {{-- app.js collapses [data-nav-links] into the offcanvas only when they no longer fit. --}}
-    <nav class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3" aria-label="Main" data-nav>
-        <a href="{{ route('home') }}" class="shrink-0 text-lg font-semibold tracking-tight text-white">{{ config('app.name') }}</a>
+    {{-- app.js hides [data-nav-links] (the collapsible links) only when the bar overflows. --}}
+    <nav class="mx-auto flex max-w-5xl items-center gap-1 px-4 py-3 whitespace-nowrap" aria-label="Main" data-nav>
+        <a href="{{ route('home') }}" class="mr-3 shrink-0 text-lg font-semibold tracking-tight text-white">{{ config('app.name') }}</a>
 
-        <div class="flex shrink-0 items-center gap-1 whitespace-nowrap" data-nav-links>
-            @foreach ($links as $link)
-                <a href="{{ $link['href'] }}" @class(['rounded-md px-3 py-2 text-sm font-medium hover:bg-slate-800', 'bg-slate-800 text-white' => $link['active'], 'text-slate-300' => ! $link['active'], 'border border-slate-600' => $link['account'] ?? false])>{{ $link['label'] }}</a>
+        @foreach (collect($links)->where('zone', 'start') as $link)
+            <a href="{{ $link['href'] }}" @class($linkClasses($link, 'text-sm shrink-0'))>{{ $link['label'] }}</a>
+        @endforeach
+
+        <div class="flex shrink-0 items-center gap-1" data-nav-links>
+            @foreach (collect($links)->where('zone', 'collapsible') as $link)
+                <a href="{{ $link['href'] }}" @class($linkClasses($link, 'text-sm'))>{{ $link['label'] }}</a>
+            @endforeach
+        </div>
+
+        <div class="ml-auto flex shrink-0 items-center gap-1">
+            @foreach (collect($links)->where('zone', 'end') as $link)
+                <a href="{{ $link['href'] }}" @class($linkClasses($link, 'text-sm'))>{{ $link['label'] }}</a>
             @endforeach
             @auth
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
-                    <button class="rounded-md px-3 py-2 text-sm font-medium text-slate-300 hover:bg-slate-800">Log out</button>
+                    <button class="rounded-md px-2 py-2 text-sm font-medium text-slate-300 hover:bg-slate-800">Log out</button>
                 </form>
             @endauth
-        </div>
 
-        <button type="button" class="shrink-0 rounded-md p-2 text-slate-300 hover:bg-slate-800" data-offcanvas-open aria-controls="offcanvas" aria-expanded="false" aria-label="Open menu" hidden>
-            <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
-        </button>
+            <button type="button" class="shrink-0 rounded-md p-2 text-slate-300 hover:bg-slate-800" data-offcanvas-open aria-controls="offcanvas" aria-expanded="false" aria-label="Open menu" hidden>
+                <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+        </div>
     </nav>
 
     {{-- Offcanvas (shown only while the links are collapsed) --}}
@@ -42,7 +68,7 @@
                 </button>
             </div>
             @foreach ($links as $link)
-                <a href="{{ $link['href'] }}" @class(['rounded-md px-3 py-2 text-base font-medium hover:bg-slate-800', 'bg-slate-800 text-white' => $link['active'], 'text-slate-300' => ! $link['active'], 'border border-slate-600' => $link['account'] ?? false])>{{ $link['label'] }}</a>
+                <a href="{{ $link['href'] }}" @class($linkClasses($link, 'text-base'))>{{ $link['label'] }}</a>
             @endforeach
             @auth
                 <form method="POST" action="{{ route('logout') }}">

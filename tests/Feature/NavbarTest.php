@@ -20,6 +20,18 @@ class NavbarTest extends TestCase
         $this->assertStringNotContainsString('>Log out<', $html);
     }
 
+    public function test_only_the_extra_links_are_collapsible(): void
+    {
+        $html = $this->get(route('home'))->assertOk()->getContent();
+
+        preg_match('/data-nav-links>(.*?)<\/div>/s', $html, $collapsible);
+
+        $this->assertStringContainsString('>Link 1<', $collapsible[1]);
+        foreach (['>Home<', '>Log in<', '>Register<'] as $pinned) {
+            $this->assertStringNotContainsString($pinned, $collapsible[1], "{$pinned} must stay in the bar");
+        }
+    }
+
     public function test_user_sees_home_account_and_log_out_in_bar_and_offcanvas(): void
     {
         $user = User::factory()->create(['name' => 'Jane Doe']);
