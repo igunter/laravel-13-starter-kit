@@ -25,9 +25,10 @@ class FlashMessageTest extends TestCase
         $this->get(route('home'))->assertOk()->assertSeeInOrder(['</main>', '<footer', 'All rights reserved'], false);
     }
 
-    public function test_header_is_sticky(): void
+    public function test_header_sits_outside_the_scrolling_content_area(): void
     {
-        $this->get(route('home'))->assertOk()->assertSee('<header class="sticky top-0', false);
+        $this->get(route('home'))->assertOk()
+            ->assertSeeInOrder(['</header>', 'overflow-y-auto', '<main', '</main>', '<footer'], false);
     }
 
     public function test_navbar_renders_offcanvas_menu(): void

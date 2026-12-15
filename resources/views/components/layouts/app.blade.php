@@ -6,15 +6,18 @@
     <title>{{ isset($title) ? $title.' · ' : '' }}{{ config('app.name') }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="flex min-h-screen flex-col bg-slate-50 font-sans text-slate-900 antialiased">
+<body class="flex h-dvh flex-col overflow-hidden bg-slate-50 font-sans text-slate-900 antialiased">
     <x-navbar />
 
-    <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
-        <x-flash />
+    {{-- Only this area scrolls, so the scrollbar sits below the header and never shifts it. --}}
+    <div class="flex flex-1 flex-col overflow-y-auto">
+        <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
+            <x-flash />
 
-        {{ $slot }}
-    </main>
+            {{ $slot }}
+        </main>
 
-    <x-footer />
+        <x-footer />
+    </div>
 </body>
 </html>

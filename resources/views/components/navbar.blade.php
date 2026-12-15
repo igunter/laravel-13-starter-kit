@@ -9,7 +9,7 @@
     }
 @endphp
 
-<header class="sticky top-0 z-30 bg-slate-900 text-slate-100">
+<header class="relative z-30 shrink-0 bg-slate-900 text-slate-100">
     <nav class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3" aria-label="Main">
         <a href="{{ route('home') }}" class="text-lg font-semibold tracking-tight text-white">{{ config('app.name') }}</a>
 
