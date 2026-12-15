@@ -34,6 +34,11 @@
             <a href="{{ $link['href'] }}" @class($linkClasses($link, 'text-sm shrink-0'))>{{ $link['label'] }}</a>
         @endforeach
 
+        {{-- Menu button: appears beside Home, in place of the collapsed links. --}}
+        <button type="button" class="shrink-0 rounded-md p-2 text-slate-300 hover:bg-slate-800" data-offcanvas-open aria-controls="offcanvas" aria-expanded="false" aria-label="Open menu" hidden>
+            <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+
         <div class="flex shrink-0 items-center gap-1" data-nav-links>
             @foreach (collect($links)->where('zone', 'collapsible') as $link)
                 <a href="{{ $link['href'] }}" @class($linkClasses($link, 'text-sm'))>{{ $link['label'] }}</a>
@@ -50,10 +55,6 @@
                     <button class="rounded-md px-2 py-2 text-sm font-medium text-slate-300 hover:bg-slate-800">Log out</button>
                 </form>
             @endauth
-
-            <button type="button" class="shrink-0 rounded-md p-2 text-slate-300 hover:bg-slate-800" data-offcanvas-open aria-controls="offcanvas" aria-expanded="false" aria-label="Open menu" hidden>
-                <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
-            </button>
         </div>
     </nav>
 
