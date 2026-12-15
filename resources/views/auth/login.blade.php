@@ -14,6 +14,10 @@
         </form>
 
         <p class="mt-4 text-center text-sm text-slate-600">
+            <a href="{{ route('password.request') }}" class="font-medium text-sky-700 hover:underline">Forgot your password?</a>
+        </p>
+
+        <p class="mt-2 text-center text-sm text-slate-600">
             No account? <a href="{{ route('register') }}" class="font-medium text-sky-700 hover:underline">Register</a>
         </p>
     </x-card>
