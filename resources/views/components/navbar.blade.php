@@ -28,7 +28,7 @@
 <header class="relative z-30 shrink-0 bg-slate-900 text-slate-100">
     {{-- app.js hides [data-nav-links] (the collapsible links) only when the bar overflows. --}}
     <nav class="mx-auto flex max-w-5xl items-center gap-1 px-4 py-3 whitespace-nowrap" aria-label="Main" data-nav>
-        <a href="{{ route('home') }}" class="mr-3 shrink-0 text-lg font-semibold tracking-tight text-white">{{ config('app.name') }}</a>
+        <a href="{{ route('home') }}" class="mr-3 shrink-0 py-2 text-lg font-semibold tracking-tight text-white">{{ config('app.name') }}</a>
 
         @foreach (collect($links)->where('zone', 'start') as $link)
             <a href="{{ $link['href'] }}" @class($linkClasses($link, 'text-sm shrink-0'))>{{ $link['label'] }}</a>
